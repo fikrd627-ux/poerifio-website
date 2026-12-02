@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Course Registration</title>
+
+    
+    <style>
+
+        
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #263238;
+            line-height: 1.6;
+        }
+
+        
+
+        .topbar {
+            background-color: #102c40;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .topbar h2 {
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        
+
+        .sidebar {
+            width: 220px;
+            background-color: #18384d;
+            padding: 25px 15px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background-color: #00abf0;
+        }
+
+    
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        
+
+        .page-navigation {
+            background-color: #dcecf5;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .page-navigation ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .page-navigation a {
+            color: #006b9b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .page-navigation a:hover {
+            color: #00abf0;
+            text-decoration: underline;
+        }
+
+        
+
+        h1 {
+            color: #006b9b;
+            margin: 20px 0;
+            font-size: 32px;
+        }
+
+        h2 {
+            color: #102c40;
+            margin: 15px 0;
+        }
+
+        h3 {
+            margin-bottom: 12px;
+            color: #006b9b;
+        }
+
+        p {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        span {
+            text-transform: uppercase;
+        }
+
+        hr {
+            margin: 25px 0;
+            border: none;
+            border-top: 1px solid #cbd5e1;
+        }
+
+        
+
+        .introduction {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .introduction p:first-letter {
+            font-size: 130%;
+            font-weight: bold;
+            color: #00abf0;
+        }
+
+        
+
+        .contact-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        address {
+            color: #006b9b;
+            font-style: normal;
+            font-weight: bold;
+        }
+
+        
+
+        .resource-links {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .resource-links a {
+            color: #006b9b;
+        }
+
+        
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            margin: 20px 0;
+        }
+
+        caption {
+            font-size: 20px;
+            font-weight: bold;
+            padding: 12px;
+            color: #006b9b;
+        }
+
+        th, td {
+            border: 1px solid #b0bec5;
+            padding: 15px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #102c40;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #eaf3f8;
+        }
+
+        
+
+        .registration-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        fieldset {
+            border: 2px solid #00abf0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            color: #006b9b;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 5px 10px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #b0bec5;
+            border-radius: 5px;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: 2px solid #00abf0;
+            border-color: #00abf0;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 8px;
+            accent-color: #0077aa;
+        }
+
+        
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            background-color: #0077aa;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #102c40;
+        }
+
+        .reset-button {
+            background-color: #64748b;
+        }
+
+        
+
+        .back-to-top {
+            display: inline-block;
+            margin: 20px 0;
+            color: #006b9b;
+            font-weight: bold;
+        }
+
+        
+
+        footer {
+            background-color: #102c40;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        
+
+        @media (max-width: 750px) {
+
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .sidebar ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+
+            .page-navigation ul {
+                gap: 12px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            th, td {
+                padding: 8px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body id="top">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+        <h2>MY WEBSITE</h2>
+        <p>Online Course Registration System</p>
+    </header>
+
+    <div class="container">
+
+        <!-- SIDEBAR NAVIGATION -->
+
+        <aside class="sidebar">
+
+            <ul id="topbar">
+
+                <li>
+                    <a href="index.html">HOME</a>
+                </li>
+
+                <li>
+                    <a href="about.html">ABOUT ME</a>
+                </li>
+
+                <li>
+                    <a href="contact.html">CONTACT</a>
+                </li>
+
+                <li>
+                    <a href="myProject.html">MY PROJECT</a>
+                </li>
+
+                <li>
+                    <a href="myGoals.html">MY GOAL</a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+        
+
+        <main class="main-content">
+
+            
+
+            <nav class="page-navigation">
+
+                <ul>
+                    <li>
+                        <a href="#introduction">Introduction</a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+
+                    <li>
+                        <a href="#personal-info">Personal Information</a>
+                    </li>
+                </ul>
+
+            </nav>
+
+            <hr>
+
+            
+
+            <section id="introduction" class="introduction">
+
+                <h1>Online Course Registration</h1>
+
+                <h2>You Are Ready to Register for the Course!</h2>
+
+                <p>Welcome to Online Course Registration.</p>
+
+                <p>
+                    In this website, you can register for different courses.
+                </p>
+
+                <p>
+                    You can select your favorite subject and YouTube channel.
+                </p>
+
+                <p>
+                    I used resources from
+                    <abbr title="HyperText Markup Language">HTML</abbr>
+                    to develop this website.
+                </p>
+
+                <p>
+                    For more information about websites,
+                    visit
+                    <a href="https://www.google.com/" target="_blank">
+                        Google
+                    </a>.
+                </p>
+
+                <p>
+                    This website is useful for
+                    <em>students</em>.
+                </p>
+
+            </section>
+
+            <hr>
+
+            
+
+            <section id="contact" class="contact-section">
+
+                <h2>&lt;&lt; &copy; FIKRTE DANIEL &gt;&gt;</h2>
+
+                <p>
+                    If you have any questions,
+                    please contact us using the address below.
+                </p>
+
+                <address>
+                    Email: fikrd620@gmail.com
+                    <br>
+                    Phone: +251952105484
+                </address>
+
+            </section>
+
+            
+
+            <section class="resource-links">
+
+                <h3>Useful Resources</h3>
+
+                <ul>
+
+                    <li>
+                        Download an
+                        <a href="html.png">HTML Guide</a>
+                    </li>
+
+                    <li>
+                        Dial
+                        <a href="tel:+251952105484">
+                            My Phone Number
+                        </a>
+                    </li>
+
+                    <li>
+                        Visit
+                        <a href="https://www.google.com/" target="_blank">
+                            Google
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <hr>
+
+            
+
+            <section>
+
+                <h2>Online Course Class Schedule</h2>
+
+                <p>
+                    Below is the schedule for online course tutorials.
+                </p>
+
+                <table>
+
+                    <caption>Your Class Schedule</caption>
+
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Activity</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>
+                                <time datetime="14:30">2:30 PM</time>
+                                -
+                                <time datetime="18:00">6:00 PM</time>
+                            </td>
+
+                            <td>Class Time</td>
+                        </tr>
+
+                        <tr>
+                            <td>
+                                <time datetime="08:00">8:00 AM</time>
+                                -
+                                <time datetime="11:00">11:00 AM</time>
+                            </td>
+
+                            <td>Code Practice or Lab</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+            <hr>
+
+            
+
+            <section id="personal-info" class="registration-section">
+
+                <h1>Student Registration Form</h1>
+
+                <p>
+                    Please enter your personal information
+                    and select the necessary information.
+                </p>
+
+                <form action="#" method="post">
+
+                    <!-- PERSONAL INFORMATION -->
+
+                    <fieldset>
+
+                        <legend>Personal Information</legend>
+
+                        <p>
+                            <label for="first-name">
+                                First Name:
+                            </label>
+
+                            <input
+                                type="text"
+                                name="first_name"
+                                id="first-name"
+                                placeholder="Enter first name"
+                                autocomplete="given-name"
+                                required
+                            >
+                        </p>
+
+                        <p>
+                            <label for="last-name">
+                                Last Name:
+                            </label>
+
+                            <input
+                                type="text"
+                                name="last_name"
+                                id="last-name"
+                                placeholder="Enter last name"
+                                autocomplete="family-name"
+                                required
+                            >
+                        </p>
+
+                        <p>
+                            <label for="password">
+                                Password:
+                            </label>
+
+                            <input
+                                type="password"
+                                name="password"
+                                id="password"
+                                placeholder="Enter a password"
+                                autocomplete="new-password"
+                                required
+                            >
+                        </p>
+
+                        <p>
+                            <label for="phone-number">
+                                Phone Number:
+                            </label>
+
+                            <input
+                                type="tel"
+                                name="phone_number"
+                                id="phone-number"
+                                placeholder="+251952105484"
+                                autocomplete="tel"
+                                required
+                            >
+                        </p>
+
+                        <p>
+                            <label for="birth-year">
+                                Birth Year:
+                            </label>
+
+                            <input
+                                type="number"
+                                name="birth_year"
+                                id="birth-year"
+                                min="2000"
+                                max="2020"
+                                step="1"
+                                value="2020"
+                            >
+                        </p>
+
+                        <p>
+                            <label for="course">
+                                Select Course:
+                            </label>
+
+                            <input
+                                type="text"
+                                name="course"
+                                id="course"
+                                list="course-list"
+                                placeholder="Choose your course"
+                                required
+                            >
+
+                            <datalist id="course-list">
+
+                                <option value="HTML">
+                                <option value="CSS">
+                                <option value="JavaScript">
+                                <option value="Python">
+                                <option value="Node.js">
+                                <option value="React">
+
+                            </datalist>
+                        </p>
+
+                    </fieldset>
+
+                    
+
+                    <fieldset>
+
+                        <legend>What Is Your Favorite Channel?</legend>
+
+                        <p>
+                            <input
+                                type="radio"
+                                name="favorite_channel"
+                                id="dave-gray"
+                                value="Dave Gray"
+                            >
+
+                            <label for="dave-gray">
+                                Dave Gray
+                            </label>
+                        </p>
+
+                        <p>
+                            <input
+                                type="radio"
+                                name="favorite_channel"
+                                id="freecode"
+                                value="freeCodeCamp"
+                            >
+
+                            <label for="freecode">
+                                freeCodeCamp
+                            </label>
+                        </p>
+
+                        <p>
+                            <input
+                                type="radio"
+                                name="favorite_channel"
+                                id="w3"
+                                value="W3Schools"
+                            >
+
+                            <label for="w3">
+                                W3Schools
+                            </label>
+                        </p>
+
+                    </fieldset>
+
+                    <!-- LEARNING METHODS -->
+
+                    <fieldset>
+
+                        <legend>How Do You Prefer to Learn?</legend>
+
+                        <p>
+                            <input
+                                type="checkbox"
+                                name="learning_method[]"
+                                id="online-video"
+                                value="Online Video"
+                            >
+
+                            <label for="online-video">
+                                Online Video
+                            </label>
+                        </p>
+
+                        <p>
+                            <input
+                                type="checkbox"
+                                name="learning_method[]"
+                                id="screen-record"
+                                value="Screen Recording"
+                            >
+
+                            <label for="screen-record">
+                                Screen Recording
+                            </label>
+                        </p>
+
+                    </fieldset>
+
+                    
+
+                    <fieldset>
+
+                        <legend>Enter Any Comment</legend>
+
+                        <label for="message">
+                            Your Message:
+                        </label>
+
+                        <textarea
+                            name="message"
+                            id="message"
+                            cols="30"
+                            rows="6"
+                            placeholder="Type your comment here..."
+                        ></textarea>
+
+                    </fieldset>
+
+                    
+
+                    <button type="submit">
+                        Submit
+                    </button>
+
+                    <button
+                        type="reset"
+                        class="reset-button"
+                    >
+                        Reset
+                    </button>
+
+                </form>
+
+            </section>
+
+            
+
+            <p>
+                <a href="#top" class="back-to-top">
+                    Back to Top
+                </a>
+            </p>
+
+        </main>
+
+    </div>
+
+    
+
+    <footer>
+
+        <p>
+            &copy; 2026 Fikrte Daniel.
+            All Rights Reserved.
+        </p>
+
+        <p>Online Course Registration System</p>
+
+    </footer>
+
+</body>
+</html>
